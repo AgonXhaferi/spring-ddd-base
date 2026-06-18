@@ -1,4 +1,4 @@
-package com.ddd.lib.exceptions;
+package io.github.agonxhaferi.springddd.exceptions;
 
 /**
  * Indicates conflicting entities (usually in the database).

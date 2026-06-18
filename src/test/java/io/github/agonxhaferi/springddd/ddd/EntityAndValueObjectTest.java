@@ -1,6 +1,6 @@
-package com.ddd.lib.ddd;
+package io.github.agonxhaferi.springddd.ddd;
 
-import com.ddd.lib.exceptions.ArgumentNotProvidedException;
+import io.github.agonxhaferi.springddd.exceptions.ArgumentNotProvidedException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

@@ -4,35 +4,52 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.ddd</groupId>
+    <groupId>io.github.agonxhaferi</groupId>
     <artifactId>spring-ddd-lib</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>spring-ddd-lib</name>
     <description>
         Spring/Java port of the Domain-Driven Hexagon "libs" building blocks
         (Entity, AggregateRoot, ValueObject, DomainEvent, Command, exceptions, guard, ...).
-        Framework-agnostic core. Designed to sit alongside a Spring CQRS library and,
-        in a later phase, a Spring Data JPA persistence base.
+        Framework-agnostic core. Designed to sit alongside a Spring CQRS library.
     </description>
+    <url>https://github.com/AgonXhaferi/spring-base-DDD</url>
+
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Agon Xhaferi</name>
+            <email>agonxhaferi99@gmail.com</email>
+            <organization>GitHub</organization>
+            <organizationUrl>https://github.com/AgonXhaferi</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:git://github.com/AgonXhaferi/spring-base-DDD.git</connection>
+        <developerConnection>scm:git:ssh://github.com/AgonXhaferi/spring-base-DDD.git</developerConnection>
+        <url>https://github.com/AgonXhaferi/spring-base-DDD/tree/main</url>
+    </scm>
 
     <properties>
-        <java.version>25</java.version>
-        <maven.compiler.release>25</maven.compiler.release>
+        <java.version>26</java.version>
+        <maven.compiler.source>26</maven.compiler.source>
+        <maven.compiler.target>26</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <junit.version>5.11.4</junit.version>
-        <assertj.version>3.27.0</assertj.version>
+        <assertj.version>3.27.3</assertj.version>
     </properties>
 
-    <!--
-        The core building blocks have ZERO external runtime dependencies (pure
-        JDK). The Spring Data JPA persistence base and the api/interceptor layer
-        (added in a later phase) will introduce spring-boot-starter-* deps here.
-    -->
     <dependencies>
-        <!-- Test -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -54,13 +71,71 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>${maven.compiler.release}</release>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <doclint>none</doclint>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.7.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -1,4 +1,4 @@
-package com.ddd.lib.ddd;
+package io.github.agonxhaferi.springddd.ddd;
 
 import java.util.ArrayList;
 import java.util.Collections;

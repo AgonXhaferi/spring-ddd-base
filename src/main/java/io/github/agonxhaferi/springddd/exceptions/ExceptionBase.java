@@ -1,4 +1,4 @@
-package com.ddd.lib.exceptions;
+package io.github.agonxhaferi.springddd.exceptions;
 
 /**
  * Base class for custom domain exceptions.

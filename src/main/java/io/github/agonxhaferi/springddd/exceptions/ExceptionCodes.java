@@ -1,4 +1,4 @@
-package com.ddd.lib.exceptions;
+package io.github.agonxhaferi.springddd.exceptions;
 
 /**
  * Stable string codes for custom exceptions.

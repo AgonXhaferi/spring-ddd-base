@@ -1,4 +1,4 @@
-package com.ddd.lib.exceptions;
+package io.github.agonxhaferi.springddd.exceptions;
 
 /**
  * Indicates that an argument was not provided

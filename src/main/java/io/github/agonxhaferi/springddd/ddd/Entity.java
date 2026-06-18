@@ -1,7 +1,7 @@
-package com.ddd.lib.ddd;
+package io.github.agonxhaferi.springddd.ddd;
 
-import com.ddd.lib.exceptions.ArgumentNotProvidedException;
-import com.ddd.lib.exceptions.ArgumentOutOfRangeException;
+import io.github.agonxhaferi.springddd.exceptions.ArgumentNotProvidedException;
+import io.github.agonxhaferi.springddd.exceptions.ArgumentOutOfRangeException;
 
 import java.lang.reflect.Modifier;
 import java.time.Instant;

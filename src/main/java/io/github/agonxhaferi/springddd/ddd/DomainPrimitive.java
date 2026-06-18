@@ -1,4 +1,4 @@
-package com.ddd.lib.ddd;
+package io.github.agonxhaferi.springddd.ddd;
 
 /**
  * A domain primitive: an object that wraps a single value.
